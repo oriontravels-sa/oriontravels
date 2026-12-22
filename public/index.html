@@ -160,7 +160,10 @@
   .back-link{color:var(--sun); text-decoration:none; font-weight:700; font-size:.88rem;}
   .dt-title{font-size:clamp(2.3rem,5.3vw,3.6rem); margin-top:14px; line-height:1.06;}
   .dt-desc{max-width:62ch; margin-top:18px; color:var(--ink-dim); font-size:1.08rem;}
-  .dt-body{display:grid; grid-template-columns:1fr 1fr; gap:50px; margin-top:48px;}
+  .dt-desc p{margin:0 0 14px;}
+  .dt-desc p:last-child{margin-bottom:0;}
+  .dt-body{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:50px; margin-top:48px;}
+  .dt-note{max-width:62ch; margin:32px 0 0; padding:16px 20px; background:var(--card); border:1px solid var(--line); color:var(--ink-dim); font-size:.95rem;}
   .dt-body h3{font-family:var(--serif); font-size:1.4rem; margin-bottom:16px;}
   .dt-body ul{margin:0; padding:0; list-style:none;}
   .dt-body li{padding:10px 0 10px 26px; border-bottom:1px solid var(--line); position:relative; color:var(--ink-dim); font-size:.95rem;}
@@ -450,14 +453,13 @@
       <p class="desc">Every tour runs privately, at your pace, with a guide who knows exactly where the light is best.</p>
     </div>
     <div class="grid grid-3">
-      <div class="card tour-card"><span class="tag">Full day</span><h3>Cape Peninsula Tour</h3><p>Chapman's Peak, Boulders Beach's penguins, Cape Point and the cliffs where two oceans meet — the classic Cape Town day.</p></div>
-      <div class="card tour-card"><span class="tag">Full day</span><h3>Heritage Wine Trail</h3><p>Historic estates in the oldest wine valley in the southern hemisphere, with tastings and cellar visits built around you.</p></div>
-      <div class="card tour-card"><span class="tag">Full day</span><h3>Best of Cape Town</h3><p>Table Mountain, Bo-Kaap's coloured streets, the V&amp;A Waterfront and Signal Hill at sunset in a single, well-paced day.</p></div>
-      <div class="card tour-card"><span class="tag">Full day</span><h3>Local City Tour</h3><p>A relaxed introduction to the city bowl, its markets, neighbourhoods and viewpoints — ideal for a first day in town.</p></div>
-      <div class="card tour-card"><span class="tag">Full day</span><h3>Aquila Safari</h3><p>Malaria-free Big 5 game drives just under two hours from the city — return transfers included.</p></div>
-      <div class="card tour-card"><span class="tag">Full day</span><h3>Botlierskop Safari</h3><p>A private game reserve safari along the Garden Route route, with open-vehicle game drives.</p></div>
-      <div class="card tour-card"><span class="tag">Multi-day</span><h3>Garden Route Tour</h3><p>The coastal road from Cape Town toward Knysna and Plettenberg Bay — forests, lagoons and dramatic coastline.</p></div>
-      <div class="card tour-card"><span class="tag">Day trip</span><h3>Hermanus &amp; Whale Coast</h3><p>Cliff-path whale watching (in season), Hermanus's harbour town and the Overberg coastline.</p></div>
+      <div class="card tour-card"><span class="tag">Full day</span><h3>Cape Peninsula</h3><p>Discover the spectacular Cape Peninsula on a private journey along one of the world's most beautiful coastlines.</p></div>
+      <div class="card tour-card"><span class="tag">Half day</span><h3>Local City Tour</h3><p>Discover the character of Cape Town through its historic streets, colourful neighbourhoods and iconic landmarks.</p></div>
+      <div class="card tour-card"><span class="tag">Full day</span><h3>Best of Cape Town</h3><p>Experience the very best of Cape Town's spectacular coastline and natural beauty.</p></div>
+      <div class="card tour-card"><span class="tag">Full day</span><h3>Heritage Wine Trail</h3><p>Explore the beauty and heritage of the Cape Winelands on a private journey through some of the region's most celebrated wine-producing areas.</p></div>
+      <div class="card tour-card"><span class="tag">Full day</span><h3>Hermanus &amp; Whale Coast</h3><p>Escape the city and discover the spectacular coastline of Hermanus.</p></div>
+      <div class="card tour-card"><span class="tag">Full day</span><h3>Aquila Safari</h3><p>Experience an unforgettable African safari at Aquila Private Game Reserve, located approximately two hours from Cape Town.</p></div>
+      <div class="card tour-card"><span class="tag">Full day</span><h3>Botlierskop Safari</h3><p>Discover the beauty of the Garden Route with a private journey to Botlierskop Private Game Reserve.</p></div>
     </div>
   </div>
 </section>
@@ -589,9 +591,9 @@
         <div class="field"><label for="date">Preferred date</label><input id="date" name="date" type="date"></div>
         <div class="field conditional show" id="tourField"><label for="tourChoice">Which tour?</label>
           <select id="tourChoice" name="tourChoice">
-            <option>Cape Peninsula Tour</option><option>Heritage Wine Trail</option><option>Best of Cape Town</option>
-            <option>Local City Tour</option><option>Aquila Safari</option><option>Botlierskop Safari</option>
-            <option>Garden Route Tour</option><option>Hermanus &amp; Whale Coast</option><option>Not sure yet</option>
+            <option>Cape Peninsula</option><option>Local City Tour</option><option>Best of Cape Town</option>
+            <option>Heritage Wine Trail</option><option>Hermanus &amp; Whale Coast</option>
+            <option>Aquila Safari</option><option>Botlierskop Safari</option><option>Not sure yet</option>
           </select>
         </div>
         <div class="field conditional" id="pickupField"><label for="pickup">Pickup location</label><input id="pickup" name="pickup"></div>
@@ -614,11 +616,9 @@
     <a href="#tours" class="back-link">← All tours</a>
     <p class="kicker" id="dtKicker" style="margin-top:20px;"></p>
     <h1 class="dt-title" id="dtTitle"></h1>
-    <p class="dt-desc" id="dtDesc"></p>
-    <div class="dt-body">
-      <div><h3>Itinerary</h3><ul id="dtHighlights"></ul></div>
-      <div><h3>Good to know</h3><ul id="dtIncludes"></ul></div>
-    </div>
+    <div class="dt-desc" id="dtDesc"></div>
+    <div class="dt-body" id="dtBody"></div>
+    <p class="dt-note" id="dtNote"></p>
     <div class="dt-pricing" id="dtPricing"></div>
     <a href="#enquire" class="btn btn-primary" id="dtCta" style="margin-top:44px;">Enquire about this tour</a>
   </div>
@@ -643,38 +643,44 @@
 
 <script>
   var TOURS = [
-    { slug:'peninsula', tag:'Full day · Cape Peninsula', name:'Cape Peninsula Tour', prices:{ 'Executive Sedan':5900, 'Executive SUV':6500, 'Premium Passenger Van':7500 },
-      desc:"The classic Cape Town day: Chapman's Peak Drive, Boulders Beach's penguin colony, and the cliffs of Cape Point where two oceans meet, with stops for photos the whole way.",
-      highlights:["Twelve Apostles","Chapman's Peak Drive coastal road","Boulders Beach penguin colony","Cape Point &amp; the Cape of Good Hope","Simon's Town harbour","Muizenberg"],
-      includes:["Private vehicle &amp; driver-guide","Approx. 8–9 hours, door to door","Park entrance fees not included","Hotel or accommodation pickup"] },
-    { slug:'wine', tag:'Full day · Winelands', name:'Heritage Wine Trail', prices:{ 'Executive Sedan':6200, 'Executive SUV':6900, 'Premium Passenger Van':7900 },
-      desc:"Historic estates in the oldest wine valley in the southern hemisphere, with tastings and cellar visits paced around what you want to see.",
-      highlights:["Fairview Wine Estate","Stellenbosch Cellar Tour","Franschhoek Historical Village","Wine Tastings"],
-      includes:["Private vehicle &amp; driver-guide","Full day, approx. 8 hours","Tasting fees not included","Designated driver, so you can taste freely"] },
-    { slug:'best-of-cape', tag:'Full day · City &amp; Mountain', name:'Best of Cape Town', prices:{ 'Executive Sedan':8500, 'Executive SUV':9200, 'Premium Passenger Van':10200 },
-      desc:"Table Mountain, Bo-Kaap's coloured streets, the V&A Waterfront and a Signal Hill sunset — the city's essentials in one well-paced day.",
-      highlights:["Clifton &amp; Camps Bay","Chapman's Peak","Cape Point","Boulders Penguins","Stellenbosch","Two wine tastings"],
-      includes:["Private vehicle &amp; driver-guide","Approx. 8 hours","Entry fees and wine tasting fees are not included"] },
-    { slug:'local', tag:'Full day · City Bowl', name:'Local City Tour', prices:{ 'Executive Sedan':4200, 'Executive SUV':4800, 'Premium Passenger Van':5600 },
-      desc:"A relaxed introduction to the city bowl, its neighbourhoods, markets and viewpoints — ideal for settling in on your first day.",
-      highlights:["City Bowl &amp; Company's Garden","Local craft markets","Bo-Kaap","Table Mountain","Maiden's Cove","District Six"],
-      includes:["Private vehicle &amp; driver-guide","Approx. 8 hours","Great for jet-lagged first mornings","Easily combined with a later tour"] },
-    { slug:'aquila-safari', tag:'Full day · Malaria-free safari', name:'Aquila Safari', prices:{ 'Executive Sedan':7200, 'Executive SUV':7900, 'Premium Passenger Van':8900 },
-      desc:"Big 5 game drives under two hours from the city, on a malaria-free private reserve — return transfers included from your Cape Town accommodation.",
-      highlights:["Open-vehicle Big 5 game drive","Malaria-free reserve","Pool &amp; farmhouse lunch (venue dependent)","Return transfers from Cape Town"],
-      includes:["Private or shared vehicle options","Full day, early departure","Reserve &amp; activity fees included","Confirm dietary needs in advance"] },
-    { slug:'botlierskop-safari', tag:'Full day · Garden Route safari', name:'Botlierskop Safari', prices:{ 'Executive Sedan':7200, 'Executive SUV':7900, 'Premium Passenger Van':8900 }, unit:'day',
-      desc:"A private game reserve safari along the Garden Route, with open-vehicle game drives through Big 5 territory.",
-      highlights:["Open-vehicle game drive","Private game reserve","Garden Route scenery","Combinable with a Garden Route tour"],
-      includes:["Private vehicle &amp; driver-guide","Best combined with an overnight stay","Reserve fees not included","Ask about multi-day packages"] },
-    { slug:'garden-route', tag:'Multi-day · Coastal road trip', name:'Garden Route Tour',
-      desc:"The coastal road east from Cape Town toward Knysna and Plettenberg Bay — forests, lagoons and dramatic coastline over several days.",
-      highlights:["Knysna &amp; the Garden Route forests","Plettenberg Bay coastline","Stops in Mossel Bay &amp; Wilderness","Flexible multi-day itinerary"],
-      includes:["Private vehicle &amp; driver-guide","2–5 day itineraries available","Accommodation quoted separately","Custom stop planning included"] },
-    { slug:'hermanus', tag:'Day trip · Whale Coast', name:'Hermanus &amp; Whale Coast', prices:{ 'Executive Sedan':6200, 'Executive SUV':6900, 'Premium Passenger Van':7900 },
-      desc:"Cliff-path whale watching in season, Hermanus's harbour town, and the Overberg coastline on a relaxed day out from the city.",
-      highlights:["Hermanus cliff path (whale season: Jun–Nov)","Old harbour &amp; village shops","Overberg coastal scenery","Stop at Betty's Bay penguins (optional)"],
-      includes:["Private vehicle &amp; driver-guide","Approx. 8–9 hours","Best Jun–Nov for whale sightings","Lunch stop in Hermanus (own cost)"] }
+    { slug:'peninsula', tag:'Full day · Scenic coastal experience', name:'Cape Peninsula', prices:{ 'Executive Sedan':5900, 'Executive SUV':6500, 'Premium Passenger Van':7500 },
+      desc:["Discover the spectacular Cape Peninsula on a private journey along one of the world's most beautiful coastlines. Experience breathtaking ocean views, charming coastal towns and iconic natural landmarks, with the comfort of your own private chauffeur."],
+      includes:["Private return transportation from your Cape Town accommodation.","Dedicated professional chauffeur.","Air-conditioned vehicle.","Scenic journey along the agreed Cape Peninsula itinerary.","Flexible photo stops where time and conditions permit."],
+      excludes:["Attraction and conservation entrance fees.","Meals and beverages.","Optional activities and personal expenses."] },
+    { slug:'local', tag:'Half day · Culture, history & city sightseeing', name:'Local City Tour', prices:{ 'Executive Sedan':4200, 'Executive SUV':4800, 'Premium Passenger Van':5600 },
+      desc:["Discover the character of Cape Town through its historic streets, colourful neighbourhoods and iconic landmarks. Explore the city's cultural heritage, visit local craft markets and enjoy beautiful views of Table Mountain and the surrounding coastline."],
+      highlights:["Cape Town City Bowl.","Company's Garden.","Bo-Kaap.","Local craft markets.","District Six.","Table Mountain.","Maiden's Cove."],
+      includes:["Private chauffeur-driven transportation.","Collection and return to your Cape Town accommodation.","Air-conditioned vehicle.","Sightseeing at the agreed locations."],
+      excludes:["Table Mountain cableway tickets.","Attraction entrance fees.","Meals and beverages.","Personal purchases."],
+      note:"Note: Table Mountain cableway access is subject to weather conditions and operational availability." },
+    { slug:'best-of-cape', tag:'Full day · Iconic coastal & scenic experience', name:'Best of Cape Town', prices:{ 'Executive Sedan':8500, 'Executive SUV':9200, 'Premium Passenger Van':10200 },
+      desc:["Experience the very best of Cape Town's spectacular coastline and natural beauty. Travel along scenic coastal roads, discover breathtaking viewpoints and explore some of the region's most celebrated attractions on a private full-day journey."],
+      highlights:["Clifton and Camps Bay.","Chapman's Peak Drive.","Cape Point.","Boulders Beach penguin colony."],
+      includes:["Private return transportation from your accommodation.","Dedicated professional chauffeur.","Air-conditioned vehicle.","Full-day sightseeing experience.","Scenic photo stops along the agreed route."],
+      excludes:["Cape Point entrance and conservation fees.","Boulders Beach entrance fees.","Meals and beverages.","Optional activities and personal expenses."],
+      note:"This is a sightseeing-focused experience. Winery visits and wine tastings are not part of this tour." },
+    { slug:'wine', tag:'Full day · Cape Winelands experience', name:'Heritage Wine Trail', prices:{ 'Executive Sedan':6200, 'Executive SUV':6900, 'Premium Passenger Van':7900 },
+      desc:["Explore the beauty and heritage of the Cape Winelands on a private journey through some of the region's most celebrated wine-producing areas. Enjoy picturesque landscapes, historic towns and the opportunity to experience the area's renowned wine culture."],
+      highlightsTitle:'Tour highlights',
+      highlights:["Scenic Cape Winelands routes.","Established winery stops on the agreed itinerary.","Opportunities for wine tastings.","Beautiful countryside and historic surroundings."],
+      includes:["Private return transportation.","Dedicated professional chauffeur.","Air-conditioned vehicle.","Transportation between the agreed winery stops."],
+      excludes:["Wine-tasting fees unless specifically included in the booking.","Meals and beverages.","Personal purchases."],
+      note:"Wine tastings are subject to winery availability and individual tasting arrangements." },
+    { slug:'hermanus', tag:'Full day · Coastal scenery & whale watching', name:'Hermanus & Whale Coast', prices:{ 'Executive Sedan':6200, 'Executive SUV':6900, 'Premium Passenger Van':7900 },
+      desc:["Escape the city and discover the spectacular coastline of Hermanus. Enjoy scenic Overberg landscapes, explore the charming seaside village and take in the breathtaking ocean views along the famous cliff path.","During whale season, keep an eye out for southern right whales along the coastline. An optional visit to Betty's Bay offers the opportunity to see its famous African penguin colony."],
+      highlights:["Hermanus cliff path.","Historic Old Harbour.","Hermanus village and local shops.","Scenic Overberg landscapes.","Optional Betty's Bay penguin colony visit."],
+      includes:["Private return transportation.","Dedicated professional chauffeur.","Air-conditioned vehicle.","Full-day coastal sightseeing experience."],
+      excludes:["Attraction and conservation entrance fees.","Meals and beverages.","Optional activities and personal expenses."],
+      note:"Whale sightings are seasonal and cannot be guaranteed. Betty's Bay is an optional stop subject to the day's itinerary and available time." },
+    { slug:'aquila-safari', tag:'Full day · Malaria-free Big Five safari', name:'Aquila Safari', prices:{ 'Executive Sedan':7200, 'Executive SUV':7900, 'Premium Passenger Van':8900 },
+      desc:["Experience an unforgettable African safari at Aquila Private Game Reserve, located approximately two hours from Cape Town. Enjoy a journey into the reserve's malaria-free wilderness, with the opportunity to encounter Africa's iconic Big Five during a guided open-vehicle game drive.","An early departure from Cape Town allows you to make the most of your safari experience before returning to your accommodation."],
+      includes:["Private return transfers from Cape Town accommodation.","Dedicated professional chauffeur.","Air-conditioned vehicle.","Full-day safari transportation."],
+      excludes:["Reserve entrance and safari activity fees unless specifically included in the confirmed package.","Meals and beverages unless included in the reserve booking.","Personal expenses."] },
+    { slug:'botlierskop-safari', tag:'Full day · Garden Route Big Five safari', name:'Botlierskop Safari', prices:{ 'Executive Sedan':7200, 'Executive SUV':7900, 'Premium Passenger Van':8900 }, unit:'day',
+      desc:["Discover the beauty of the Garden Route with a private journey to Botlierskop Private Game Reserve. Experience the region's natural landscapes and enjoy an open-vehicle guided game drive through Big Five territory.","An excellent choice for travellers looking to combine private touring with an authentic South African wildlife experience."],
+      includes:["Private return transportation.","Dedicated professional chauffeur.","Air-conditioned vehicle.","Full-day safari transportation."],
+      excludes:["Game reserve entrance fees.","Guided safari activity fees.","Meals and beverages.","Personal expenses."],
+      note:"Safari activities and reserve access are subject to the reserve's booking arrangements and availability." }
   ];
 
   var VEHICLE_CATEGORIES = ['Executive Sedan', 'Executive SUV', 'Premium Passenger Van'];
@@ -708,12 +714,24 @@
 
   function findTour(slug){ return TOURS.find(function(t){ return t.slug === slug; }); }
 
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  function tourList(title, items){
+    if (!items || !items.length){ return ''; }
+    return '<div><h3>' + esc(title) + '</h3><ul>' + items.map(function(h){ return '<li>' + esc(h) + '</li>'; }).join('') + '</ul></div>';
+  }
+
   function renderTour(t){
     document.getElementById('dtKicker').textContent = t.tag;
     document.getElementById('dtTitle').textContent = t.name;
-    document.getElementById('dtDesc').textContent = t.desc;
-    document.getElementById('dtHighlights').innerHTML = t.highlights.map(function(h){ return '<li>' + h + '</li>'; }).join('');
-    document.getElementById('dtIncludes').innerHTML = t.includes.map(function(h){ return '<li>' + h + '</li>'; }).join('');
+    document.getElementById('dtDesc').innerHTML = t.desc.map(function(p){ return '<p>' + esc(p) + '</p>'; }).join('');
+    document.getElementById('dtBody').innerHTML =
+      tourList(t.highlightsTitle || 'Highlights', t.highlights) +
+      tourList('Tour includes', t.includes) +
+      tourList('Not included', t.excludes);
+    var note = document.getElementById('dtNote');
+    note.textContent = t.note || '';
+    note.style.display = t.note ? '' : 'none';
     renderPricing(t);
     document.getElementById('dtCta').onclick = function(){ presetEnquire(t.name); };
   }
