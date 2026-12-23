@@ -66,16 +66,16 @@ var TRANSFER_CONFIG = {
   categories: [
     { id: 'sedan', name: 'Executive Sedan', maxPassengers: 3, available: true, luggageCapacity: 4,
       models: [{ name: 'BMW 5 Series', maxPassengers: 3, available: true }],
-      description: 'Professional and comfortable private transport, ideal for individuals, couples and business travellers.',
+      description: 'A refined chauffeur experience for couples, business travellers and small groups. Ideal for private airport transfers, executive travel and premium sightseeing.',
       bestFor: ['Airport transfers', 'Business travel', 'Couples', 'Individual travellers', 'Private point-to-point transportation'] },
     { id: 'suv', name: 'Executive SUV', maxPassengers: 3, available: true, luggageCapacity: 6,
       models: [{ name: 'BMW X3', maxPassengers: 3, available: true }],
-      description: 'Spacious executive transport offering enhanced comfort, additional space and a premium chauffeur experience.',
+      description: 'Enjoy additional space, comfort and versatility in a premium SUV. Perfect for private transfers, families and travellers seeking a more spacious chauffeur experience.',
       bestFor: ['Business travellers', 'VIP clients', 'Couples', 'Premium airport transfers', 'Customers wanting additional comfort and space'] },
     { id: 'van', name: 'Premium Passenger Van', maxPassengers: 9, available: true, luggageCapacity: 10,
       models: [{ name: 'Hyundai Staria', maxPassengers: 7, available: true },
                { name: 'VW Transporter', maxPassengers: 9, available: true }],
-      description: 'Comfortable and spacious private group transportation, ideal for families, airport transfers and larger groups.',
+      description: 'Spacious and practical group transportation, ideal for families, airport transfers, larger groups and multi-day tours. Travel together in comfort with dedicated private transportation.',
       bestFor: ['Families', 'Airport transfers', 'Small and large groups', 'Tour groups', 'Customers travelling with additional luggage'] }
   ],
 
@@ -438,7 +438,7 @@ function txBuildMessage(ev, opts) {
   L.push('Passengers: ' + (s.pax === null ? '?' : s.pax));
   L.push('Luggage: ' + txLuggageText(s));
   if (s.seats > 0) L.push('Child seats: ' + s.seats + ' (complimentary, subject to availability)');
-  if (ev.cat) L.push('Vehicle category: ' + ev.cat.name + (txVehicleText(ev) ? ' (' + txVehicleText(ev) + '; final vehicle to be confirmed)' : ''));
+  if (ev.cat) L.push('Vehicle category: ' + ev.cat.name + ' (final vehicle to be confirmed)');
   if (s.flight) L.push('Flight: ' + s.flight);
   if (s.notes) L.push('Notes: ' + s.notes);
   if (ev.quote) {
